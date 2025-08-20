@@ -1,319 +1,49 @@
-# Sensay AI Chat Client Sample
+# **HomeFinder AI 🤖🏡**
+**Your Real Estate Agent with AI. Find the home of your dreams.**
 
-A sample Next.js application demonstrating how to integrate with the Sensay AI API. This project showcases a simple chat interface for communicating with Sensay Wisdom AI through their REST OpenAPI.
+HomeFinder AI is a project developed for the **Sensay & Connect Hackathon**. It demonstrates how Sensay's AI agent platform can be used to create next-generation conversational experiences in the real estate sector.
 
-![Demo Screenshot](./public/screenshot.png)
+Our agent, "Alex," goes beyond a simple chatbot. He is an empathetic and proactive assistant designed to understand customers' emotional and lifestyle needs, turning the property search into a personalized and human experience.
+### **✨ Key Features (Our "Wow Factors")**
+We have implemented several advanced features to demonstrate the true potential of conversational AI, directly targeting the criteria of **Innovation, User Experience, and Real Impact**.
 
-## ✨ Features
+- **Dynamic Personality:** Alex subtly adapts its tone and approach (informative, artistic, sophisticated) based on the property the customer is interested in, offering a truly personalized interaction.
+- **Lead Scoring and Summary for Agents:** With a single click, Alex analyzes the entire conversation and generates an executive summary for the human real estate agent, including the customer's key points, properties of interest, and a lead score (Hot, Warm, Cold). This transforms the bot into a powerful sales tool.
+- **Multilingual Interface (ES/EN):** The interface allows for easy language switching, making the platform accessible to an international market, a key requirement in the global real estate industry.
+- **Interactive Virtual Tours:** Instead of just sending a link, Alex invites the user into a guided conversation while watching the video tour, offering additional details on the fly. The links are fully clickable.
+- **Enriched Local Knowledge:** Alex not only knows the properties, but also their surroundings. It can answer questions about nearby cafes, parks, markets, and other points of interest, selling a complete lifestyle.
+- **Modern and Professional Interface:** We've built a user interface with a dark, elegant, and tech-inspired theme that reflects the innovative nature of the project.
+### **🛠️ How It Works (Technology Stack)**
+- **Front-End:** Next.js with TypeScript and Tailwind CSS (including the Typography plugin).
+- **Conversational AI:** Powered 100% by the **Sensay API**.
+- **Agent Logic:** "Alex's" personality, knowledge, and advanced skills are managed through advanced "Prompt Engineering" sent to the Sensay API systemMessage and completions.
+### **🚀 How to Run the Project Locally**
+To allow judges to test our application, follow these steps:
 
-- Modern React application built with Next.js and TypeScript
-- Responsive chat interface with automatic user and replica management
-- Clean, responsive UI using Tailwind CSS
-- Typed API client for the Sensay AI API
-- Code examples for quick integration
-- Environment variable support for API keys
+1. **Clone the Repository:**
 
-## 🛠️ Tech Stack
+git clone [REPOSITORY URL HERE]
 
-- **Framework**: Next.js with TypeScript
-- **Styling**: Tailwind CSS
-- **API SDK**: openapi-typescript-codegen
-- **HTTP Client**: Fetch API
-- **Code Highlighting**: react-syntax-highlighter
+cd chat_client_sample
 
-## 📋 Prerequisites
+1. **Install Dependencies:**
 
-- Node.js 18+ and npm/yarn
-- A Sensay AI API key
-
-### Node.js Version Management
-
-This project works best with Node.js v18+ or v20+. We recommend using [fnm](https://github.com/Schniz/fnm) (Fast Node Manager) to manage your Node.js versions:
-
-#### Installing fnm
-
-```bash
-# Using Homebrew on macOS
-brew install fnm
-
-# Using curl on macOS or Linux
-curl -fsSL https://fnm.vercel.app/install | bash
-```
-
-#### Using fnm with this project
-
-```bash
-# Install Node.js v20 (LTS)
-fnm install 20
-
-# Use Node.js v20 for this project
-cd /path/to/sensay-chat-client-sample
-fnm use 20
-
-# Alternatively, you can use the exact version specified in .node-version
-fnm use
-```
-
-⚠️ **Important**: This project requires Node.js >= 18.17.0. If you're seeing errors about Node.js version compatibility, make sure to run:
-
-```bash
-# Check your current Node.js version
-node -v
-
-# If you see a version lower than 18.17.0, switch to a compatible version
-fnm use 20
-# or
-fnm use 18.17.0
-```
-
-You can also create a `.node-version` or `.nvmrc` file in the project root to automatically set the Node.js version when entering the directory (requires additional shell setup).
-
-## ❓ Troubleshooting
-
-### Node.js Version Errors
-
-If you encounter the following error when running `npm run dev`:
-
-```
-You are using Node.js 18.12.0. For Next.js, Node.js version >= v18.17.0 is required.
-```
-
-This means you need to upgrade your Node.js version. Run the following commands:
-
-```bash
-# Install a compatible version if needed
-fnm install 20
-
-# Switch to the compatible version
-fnm use 20
-
-# Verify the version is now correct
-node -v
-```
-
-Then try running the development server again:
-
-```bash
-npm run dev
-```
-
-## 🚀 Getting Started
-
-### Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/sensay-io/chat-client-sample.git
-cd chat-client-sample
-```
-
-2. Install dependencies:
-
-```bash
 npm install
-# or
-yarn install
-```
 
-3. Create a `.env.local` file in the root directory and add your API key:
+1. **Configure the API Key:**
+1. Create a file called .env.local in the project root.
+1. Add your Sensay API Key as follows:
 
-```
-NEXT_PUBLIC_SENSAY_API_KEY_SECRET=your_api_key_here
-```
+NEXT\_PUBLIC\_SENSAY\_API\_KEY=your\_secret\_key\_here
 
-4. Start the development server:
+1. **Run the Application:**
 
-```bash
 npm run dev
-# or
-yarn dev
-```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+1. Open your browser and go to http://localhost:3000.
+### **🧠 Smart Use of the Sensay Platform**
+This project was designed to maximize the use of Sensay's API features:
 
-## 📚 API Client Usage
-
-### Initialization
-
-```typescript
-import { SensayAPI } from '@/sensay-sdk';
-import { SAMPLE_USER_ID, SAMPLE_REPLICA_SLUG, API_VERSION } from '@/constants/auth';
-
-// Initialize organization-only client (no user authentication)
-const orgClient = new SensayAPI({
-  HEADERS: {
-    'X-ORGANIZATION-SECRET': process.env.NEXT_PUBLIC_SENSAY_API_KEY_SECRET
-  }
-});
-
-// Use user-authenticated client for operations
-const client = new SensayAPI({
-  HEADERS: {
-    'X-ORGANIZATION-SECRET': process.env.NEXT_PUBLIC_SENSAY_API_KEY_SECRET,
-    'X-USER-ID': SAMPLE_USER_ID
-  }
-});
-```
-
-### User and Replica Management
-
-```typescript
-// Check if user exists
-let userExists = false;
-try {
-  await orgClient.users.getV1Users(SAMPLE_USER_ID);
-  userExists = true;
-} catch (error) {
-  console.log('User does not exist, will create');
-}
-
-// Create user if needed
-if (!userExists) {
-  await orgClient.users.postV1Users(API_VERSION, {
-    id: SAMPLE_USER_ID,
-    email: `${SAMPLE_USER_ID}@example.com`,
-    name: "Sample User"
-  });
-}
-
-// List replicas to find our sample replica
-const replicas = await client.replicas.getV1Replicas();
-let replicaId;
-
-// Look for the sample replica by slug
-if (replicas.items && replicas.items.length > 0) {
-  const sampleReplica = replicas.items.find(replica => 
-    replica.slug === SAMPLE_REPLICA_SLUG
-  );
-  if (sampleReplica) {
-    replicaId = sampleReplica.uuid;
-  }
-}
-
-// Create the sample replica if it doesn't exist
-if (!replicaId) {
-  const newReplica = await client.replicas.postV1Replicas(API_VERSION, {
-    name: "Sample Replica",
-    shortDescription: "A sample replica for demonstration",
-    greeting: "Hello, I'm the sample replica. How can I help you today?",
-    slug: SAMPLE_REPLICA_SLUG,
-    ownerID: SAMPLE_USER_ID,
-    llm: {
-      model: "claude-3-7-sonnet-latest",
-      memoryMode: "prompt-caching",
-      systemMessage: "You are a helpful AI assistant that provides clear and concise responses."
-    }
-  });
-  replicaId = newReplica.uuid;
-}
-```
-
-### Creating a Chat Completion
-
-```typescript
-// Standard chat completion
-const response = await client.chatCompletions.postV1ReplicasChatCompletions(
-  replicaId,
-  API_VERSION,
-  {
-    content: 'Hello, how can you help me today?',
-    source: 'web',
-    skip_chat_history: false
-  }
-);
-
-console.log(response.content);
-```
-
-### OpenAI-Compatible Endpoint (experimental)
-
-```typescript
-// Using the OpenAI-compatible experimental endpoint
-const response = await client.chatCompletions.postV1ExperimentalReplicasChatCompletions(
-  replicaId,
-  {
-    messages: [
-      { role: 'system', content: 'You are a helpful assistant.' },
-      { role: 'user', content: 'Hello, how can you help me today?' }
-    ],
-    source: 'web',
-    store: true
-  }
-);
-
-console.log(response.choices[0].message.content);
-```
-
-## 📝 Environment Variables
-
-| Variable                           | Description                               | Required |
-|------------------------------------|-------------------------------------------|----------|
-| `NEXT_PUBLIC_SENSAY_API_KEY_SECRET`| Your Sensay API key                       | No       |
-
-Note: No replica UUID is needed - the application will automatically create or reuse a replica at runtime.
-## 🔧 Project Structure
-
-```
-/
-├── public/             # Static assets
-├── src/                # Source code
-│   ├── app/            # Next.js App Router
-│   │   ├── page.tsx    # Home page with demo
-│   │   └── layout.tsx  # Root layout
-│   ├── components/     # React components
-│   │   ├── ChatInterface.tsx  # Chat UI component
-│   │   ├── CodeBlock.tsx      # Code display component
-│   │   ├── RedeemKeyModal.tsx # API key redemption modal
-│   │   └── EnvChecker.tsx     # Environment variable checker
-│   ├── constants/      # Application constants
-│   │   └── auth.ts     # Authentication constants
-│   ├── sensay-sdk/     # Generated Sensay API SDK
-│   │   ├── index.ts    # SDK entry point
-│   │   ├── models/     # SDK model types
-│   │   ├── services/   # SDK service implementations
-│   │   └── core/       # SDK core utilities
-│   └── styles/         # Global styles
-│       └── globals.css # Tailwind CSS imports
-├── .env.local          # Environment variables (create this)
-├── .env.local.example  # Example environment file
-├── tsconfig.json       # TypeScript configuration
-├── next.config.js      # Next.js configuration
-├── tailwind.config.js  # Tailwind CSS configuration
-└── package.json        # Project dependencies and scripts
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
-## 🔗 Links
-
-- [Sensay AI Website](https://sensay.io)
-- [Sensay AI API Documentation](https://docs.sensay.io)
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-
-## 🔄 Updating the SDK
-
-This project uses the [openapi-typescript-codegen](https://github.com/ferdikoomen/openapi-typescript-codegen) library to generate TypeScript clients from the Sensay OpenAPI schema. The generated SDK is stored in the `src/sensay-sdk` directory.
-
-To update the SDK when the API changes, run the provided npm script:
-
-```bash
-npm run generate-sdk
-```
-
-This will:
-1. Fetch the latest OpenAPI schema from `https://api.sensay.io/schema`
-2. Generate fully typed TypeScript client code in the `src/sensay-sdk` directory
-3. Create service classes for each API endpoint group
-4. Provide type definitions for all request and response objects
+- **Replica Creation and Management (/v1/replicas):** We created and configured our agent "Alex" programmatically, defining its core personality through the systemMessage.
+- **Knowledge Base (/v1/training):** We trained Alex with a detailed property portfolio, including features, prices, and neighborhood data.
+- **Completions (/v1/chat/completions):** This is the heart of our application. We use it not only for standard conversations but also for complex tasks such as summary generation and dynamic personality simulation, using the skip_chat_history parameter for back-end tasks.
